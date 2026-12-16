@@ -35,7 +35,7 @@ export const createDefaultsWorkflow = createWorkflow(
     const salesChannel = createDefaultSalesChannelStep({
       data: {
         name: "Default Sales Channel",
-        description: "Created by Medusa",
+        description: "Created automatically",
       },
     })
     const store = createDefaultStoreStep({

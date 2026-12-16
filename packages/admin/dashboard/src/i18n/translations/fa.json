@@ -3989,9 +3989,9 @@
   },
   "auth": {
     "login": {
-      "noProviders": "برای ورود، یک ارائه‌دهنده احراز هویت در تنظیمات Medusa خود ثبت کنید",
+      "noProviders": "برای ورود، یک ارائه‌دهنده احراز هویت در تنظیمات Admin خود ثبت کنید",
       "authenticationFailed": "احراز هویت ناموفق بود",
-      "cloud": "ورود با Medusa Cloud",
+      "cloud": "ورود با Cloud",
       "continueWithProvider": "ادامه با {{provider}}",
       "or": "یا",
       "provisioningFailed": "ورود شما امکان‌پذیر نشد. لطفاً با مدیر سیستم تماس بگیرید."

@@ -1,6 +1,6 @@
 # @medusajs/cloud
 
-An official Medusa plugin that adds Medusa Cloud features to the Medusa Admin of every Medusa project, on Medusa Cloud or self-hosted. It currently shows in-app announcements fetched from the Medusa Cloud API: a "What's new" button in the admin topbar that opens a drawer of announcements, and a card at the bottom of the admin sidebar, above Settings, that shows new announcements until they're dismissed. The announcement categories shown to the team are chosen in Settings > Announcements. Announcements of type `admin` can target an admin page through `admin_path`, such as what users can ask an AI tool connected to the Medusa MCP server on the Orders page. Announcements are authored in the Medusa Cloud admin, so they change without a plugin release. It's the place for future Cloud-only admin features, such as feature promotions.
+An official Medusa plugin that adds Medusa Cloud integration features to the Medusa Admin of every Medusa project, on Medusa Cloud or self-hosted. This white-label fork intentionally does not register the admin announcement widgets: there is no "What's new" topbar button or sidebar announcement card. The announcement categories shown to the team are chosen in Settings > Announcements. Announcements are authored in the Medusa Cloud admin, so they change without a plugin release.
 
 ## Using this package
 
@@ -27,7 +27,7 @@ module.exports = defineConfig({
 | `apiUrl` | `MEDUSA_CLOUD_API_URL` | `https://api.prod.medusajs.cloud` | Base URL of the Medusa Cloud API. |
 | `organizationId` | `MEDUSA_CLOUD_ORGANIZATION_ID` | none | Used to turn `link_url` paths into links to the organization's Cloud dashboard; without it they lead to the Medusa Cloud sign-up page. Also sent as the `x-medusa-organization` header. |
 | `planHandle` | `MEDUSA_CLOUD_PLAN_HANDLE` | none | The handle of the organization's Cloud plan. Sent as the `plan_handle` query parameter so the Cloud API also returns announcements targeted at that plan. Without it, only announcements with no plan targeting are returned. |
-| `disabled` | none | `false` | When `true`, `defineConfig` leaves the plugin out of `plugins`, so nothing of it loads: no Cloud API calls, admin widgets, Settings > Announcements page, API routes, or module. |
+| `disabled` | none | `false` | When `true`, `defineConfig` leaves the plugin out of `plugins`, so nothing of it loads: no Cloud API calls, Settings > Announcements page, API routes, or module. |
 
 - Plugin docs: https://docs.medusajs.com/learn/fundamentals/plugins.md
 
@@ -41,14 +41,7 @@ module.exports = defineConfig({
   - `src/admin/routes/settings/announcements/page.tsx`: the Settings > Announcements page with a switch per category.
 - RBAC: with the RBAC module installed, the admin routes are guarded by the `cloud_announcement` resource (`src/api/middlewares.ts`). `cloud_announcement:read` covers `GET /admin/cloud/announcements` and `GET /admin/cloud/announcement-preferences`, and `cloud_announcement:update` covers `POST /admin/cloud/announcement-preferences`. Without RBAC, `authorize` is a no-op.
   - `src/types/rbac.ts` declares the resource, and `src/migration-scripts/create-cloud-rbac-policies.ts` creates the two policies on `db:migrate` (skipped, and retried later, while RBAC isn't installed). It calls the RBAC module directly instead of `createRbacPoliciesWorkflow`, because the plugin can't depend on `@medusajs/medusa`.
-  - In the admin, the widgets only fetch announcements with `cloud_announcement:read`, the settings page needs it to show, and its switches are disabled without `cloud_announcement:update`.
-- `src/admin/widgets/cloud-announcements.tsx`: widget in the `topbar` zone. Renders no button when there are no announcements. Its drawer lists every announcement, or shows one announcement's details (`src/admin/components/announcement-details.tsx`) when opened from a list item with `content`. Read state is stored per browser in `localStorage` (`src/admin/lib/storage.ts`).
-- `src/admin/widgets/cloud-announcement-card.tsx`: widget in the `sidebar.settings.before` zone, which the dashboard renders above the Settings item of the main sidebar. Shows one announcement as a card with its image, title, subtitle, and one action: "View details" (opens the details drawer) when the announcement has `content`, or else "Learn more" (opens `link_url` in a new tab). `getAnnouncementForPath` (`src/admin/lib/announcements.ts`) picks it the same way for every type:
-  - An announcement whose `admin_path` matches the page exactly (trailing slashes ignored) wins.
-  - Otherwise, the newest one without an `admin_path`, which can be shown on any page. Every type other than `admin` has none.
-  - It stays until it's dismissed with the close button or Esc, or its action is used. The IDs of dismissed announcements are stored per browser in `localStorage`.
-  - The first time the admin opens in a browser, the current date is stored in `localStorage` (`getAnnouncementsSince`). Announcements published on or before it never show in the card and aren't marked as new in the topbar drawer, so a new install isn't flooded with old announcements. The drawer still lists them.
-  - After one is dismissed, the next matching announcement shows the next time a page opens, not right away.
+  - The Settings > Announcements page needs `cloud_announcement:read` to show, and its switches are disabled without `cloud_announcement:update`.
 - `src/admin/lib/sdk.ts`: JS SDK client configured from the admin build globals `__BACKEND_URL__`, `__AUTH_TYPE__`, `__JWT_TOKEN_STORAGE_KEY__` (declared in `src/admin/vite-env.d.ts`).
 - `src/index.ts` and `index.d.ts` are intentional no-ops for the TypeScript compiler.
 

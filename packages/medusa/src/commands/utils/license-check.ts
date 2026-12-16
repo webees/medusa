@@ -7,12 +7,12 @@ export const LICENSE_CHECK_URL =
 const LICENSE_CHECK_TIMEOUT = 5000
 
 const UNVERIFIED_LICENSE_MESSAGE =
-  "Could not verify the configured license key with Medusa Cloud. The check runs again on the next start."
+  "Could not verify the configured license key. The check runs again on the next start."
 
 const REJECTED_LICENSE_MESSAGES = new Map<unknown, string>([
   [
     "invalid",
-    "The configured license key was not issued by Medusa: Medusa Cloud does not recognize it. Contact support@medusajs.com for more information.",
+    "The configured license key was not recognized. Contact support@medusajs.com for more information.",
   ],
   [
     "revoked",

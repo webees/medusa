@@ -1,9 +1,8 @@
 import i18n from "i18next"
-import { ReactNode, useMemo } from "react"
+import { ReactNode } from "react"
 import { Helmet } from "react-helmet-async"
-import { UIMatch, useMatches } from "react-router-dom"
-
-const DEFAULT_TITLE = "Medusa"
+import { UIMatch } from "react-router-dom"
+import { BRAND } from "../brand"
 
 export type RouteHandle = {
   breadcrumb?: (match?: UIMatch) => string | ReactNode
@@ -81,35 +80,11 @@ export function getTitleFromMatch(
 }
 
 /**
- * Hook that returns the document title based on the current route.
- *
- * It walks the matched routes from root to leaf and uses the most specific
- * (last) route that yields a title. The format is `"Page Title - Medusa"`,
- * falling back to `"Medusa"` when no route contributes a title.
+ * Returns the neutral admin icon used as the document title. Route and brand
+ * names are intentionally omitted from browser titles in the white-label app.
  */
 export function useDocumentTitle() {
-  const matches = useMatches() as UIMatch<unknown, RouteHandle>[]
-
-  const title = useMemo(() => {
-    let pageTitle = ""
-
-    for (let indx = matches.length - 1; indx >= 0; indx--) {
-      const resolvedTitle = getTitleFromMatch(matches[indx])
-
-      if (resolvedTitle) {
-        pageTitle = resolvedTitle
-        break
-      }
-    }
-
-    if (!pageTitle) {
-      return DEFAULT_TITLE
-    }
-
-    return `${pageTitle} - Medusa`
-  }, [matches])
-
-  return title
+  return BRAND.documentTitle
 }
 
 /**

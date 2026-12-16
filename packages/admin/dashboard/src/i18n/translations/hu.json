@@ -1627,7 +1627,7 @@
       "title": "Visszatérítés létrehozása",
       "sendNotificationHint": "Értesítse a vásárlókat a létrehozott visszatérítésről.",
       "systemPayment": "Rendszerfizetés",
-      "systemPaymentDesc": "Az Ön fizetései közül egy vagy több rendszerfizetés. Vegye figyelembe, hogy a beszedéseket és visszatérítéseket a Medusa nem kezeli az ilyen fizetések esetében.",
+      "systemPaymentDesc": "Az Ön fizetései közül egy vagy több rendszerfizetés. Vegye figyelembe, hogy a beszedéseket és visszatérítéseket a Admin nem kezeli az ilyen fizetések esetében.",
       "error": {
         "amountToLarge": "Nem lehet többet visszatéríteni, mint az eredeti rendelési összeg.",
         "amountNegative": "A visszatérítési összegnek pozitív számnak kell lennie.",
@@ -3415,7 +3415,7 @@
       "createPublishableHeader": "Publikus API Kulcs Létrehozása",
       "createPublishableHint": "Hozzon létre egy új publikus API kulcsot, hogy korlátozza a kérések hatókörét meghatározott értékesítési csatornákra.",
       "createSecretHeader": "Titkos API Kulcs Létrehozása",
-      "createSecretHint": "Hozzon létre egy új titkos API kulcsot, hogy hozzáférjen a Medusa API-hoz hitelesített adminisztrátorként.",
+      "createSecretHint": "Hozzon létre egy új titkos API kulcsot, hogy hozzáférjen a API-hoz hitelesített adminisztrátorként.",
       "secretKeyCreatedHeader": "Titkos Kulcs Létrehozva",
       "secretKeyCreatedHint": "Az új titkos kulcs létrehozva. Másolja és tárolja biztonságosan most. Ez az egyetlen alkalom, amikor megjelenik.",
       "copySecretTokenSuccess": "A titkos kulcs sikeresen másolva a vágólapra.",
@@ -3573,8 +3573,8 @@
     "emailTooltip": "Az email cím nem módosítható. Ha másik email címet szeretne használni, új meghívót kell küldeni.",
     "invalidInvite": "A meghívó érvénytelen vagy lejárt.",
     "successTitle": "Fiókja regisztrálva lett",
-    "successHint": "Kezdje el azonnal használni a Medusa Admin-t.",
-    "successAction": "Medusa Admin indítása",
+    "successHint": "Kezdje el azonnal használni a Admin-t.",
+    "successAction": "Admin indítása",
     "invalidTokenTitle": "Meghívó tokenje érvénytelen",
     "invalidTokenHint": "Próbáljon új meghívó linket kérni.",
     "passwordMismatch": "A jelszavak nem egyeznek",
@@ -3610,7 +3610,7 @@
   },
   "workflowExecutions": {
     "domain": "Munkafolyamatok",
-    "subtitle": "Tekintse meg és kövesse nyomon a munkafolyamat végrehajtásokat a Medusa alkalmazásában.",
+    "subtitle": "Tekintse meg és kövesse nyomon a munkafolyamat végrehajtásokat a Admin alkalmazásában.",
     "transactionIdLabel": "Tranzakció Azonosító",
     "workflowIdLabel": "Munkafolyamat Azonosító",
     "stateLabel": "Állapot",
@@ -3767,7 +3767,7 @@
       "description": "Jelenleg nincsenek értesítései, de amint lesznek, itt fognak megjelenni."
     },
     "accessibility": {
-      "description": "értesítések a Medusa tevékenységeiről itt lesznek felsorolva."
+      "description": "értesítések a Admin tevékenységeiről itt lesznek felsorolva."
     }
   },
   "errors": {
@@ -4009,9 +4009,9 @@
   },
   "auth": {
     "login": {
-      "noProviders": "Regisztráljon egy hitelesítési szolgáltatót a Medusa konfigurációjában a bejelentkezéshez",
+      "noProviders": "Regisztráljon egy hitelesítési szolgáltatót a Admin konfigurációjában a bejelentkezéshez",
       "authenticationFailed": "A hitelesítés nem sikerült",
-      "cloud": "Bejelentkezés Medusa Clouddal",
+      "cloud": "Bejelentkezés Clouddal",
       "continueWithProvider": "Folytatás a következővel: {{provider}}",
       "or": "vagy",
       "provisioningFailed": "Nem sikerült befejezni a bejelentkezést. Kérjük, vegye fel a kapcsolatot egy adminisztrátorral."

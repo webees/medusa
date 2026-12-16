@@ -13,7 +13,7 @@ import {
   Users,
 } from "@medusajs/icons"
 import { CORE_LAYOUT_IDS } from "@medusajs/admin-shared"
-import { Avatar, clx, Divider, DropdownMenu, Text } from "@medusajs/ui"
+import { clx, Divider, DropdownMenu, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 
 import { useStore } from "../../../hooks/api/store"
@@ -112,10 +112,9 @@ const Header = () => {
   const { t } = useTranslation()
   const { store, isPending, isError, error } = useStore()
   const direction = useDocumentDirection()
-  const name = store?.name
-  const fallback = store?.name?.slice(0, 1).toUpperCase()
+  const label = t("app.nav.main.store")
 
-  const isLoaded = !isPending && !!store && !!name && !!fallback
+  const isLoaded = !isPending && !!store
 
   if (isError) {
     throw error
@@ -127,26 +126,21 @@ const Header = () => {
         <DropdownMenu.Trigger
           disabled={!isLoaded}
           className={clx(
-            "grid w-full grid-cols-[24px_1fr_15px] items-center gap-x-3 rounded-md bg-ui-bg-subtle p-0.5 pe-2 outline-hidden transition-fg",
+            "flex w-full items-center gap-x-3 rounded-md bg-ui-bg-subtle p-2 ps-3 outline-hidden transition-fg",
             "hover:bg-ui-bg-subtle-hover",
             "data-[state=open]:bg-ui-bg-subtle-hover",
             "focus-visible:shadow-borders-focus"
           )}
         >
-          {fallback ? (
-            <Avatar variant="squared" size="xsmall" fallback={fallback} />
-          ) : (
-            <Skeleton className="h-6 w-6 rounded-md" />
-          )}
-          <div className="block overflow-hidden text-start">
-            {name ? (
+          <div className="block flex-1 overflow-hidden text-start">
+            {!isPending ? (
               <Text
                 size="small"
                 weight="plus"
                 leading="compact"
                 className="truncate"
               >
-                {store.name}
+                {label}
               </Text>
             ) : (
               <Skeleton className="h-[9px] w-[120px]" />
@@ -157,7 +151,6 @@ const Header = () => {
         {isLoaded && (
           <DropdownMenu.Content className="w-(--radix-dropdown-menu-trigger-width) min-w-0">
             <div className="flex items-center gap-x-3 px-2 py-1">
-              <Avatar variant="squared" size="small" fallback={fallback} />
               <div className="flex flex-col overflow-hidden">
                 <Text
                   size="small"
@@ -165,14 +158,7 @@ const Header = () => {
                   leading="compact"
                   className="truncate"
                 >
-                  {name}
-                </Text>
-                <Text
-                  size="xsmall"
-                  leading="compact"
-                  className="text-ui-fg-subtle"
-                >
-                  {t("app.nav.main.store")}
+                  {label}
                 </Text>
               </div>
             </div>

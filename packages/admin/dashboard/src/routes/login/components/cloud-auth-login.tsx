@@ -103,7 +103,7 @@ const useHandleLogin = (isAutoLogin: boolean) => {
       })
 
       if (typeof result === "object" && "location" in result) {
-        // Redirect to Medusa Cloud for authentication
+        // Redirect to the configured cloud auth provider
         window.location.href = result.location
         return
       }

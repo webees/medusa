@@ -3,13 +3,13 @@ import { useId, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 
 import { Skeleton } from "../../../../../components/common/skeleton"
+import { BRAND } from "../../../../../brand"
 import { CUSTOM_GROUP_ID } from "../../constants"
 import { useGroupLabels, useResourceLabel } from "../../hooks"
 import { filterMatrix, MatrixGroup } from "../../utils"
 import { PermissionGroup } from "./permission-group"
 
-const CUSTOM_POLICIES_GUIDE_URL =
-  "https://docs.medusajs.com/resources/enterprise/rbac/define-policies"
+const CUSTOM_POLICIES_GUIDE_URL = BRAND.docsUrl
 
 type PermissionsMatrixProps = {
   matrix: MatrixGroup[]
@@ -140,14 +140,16 @@ export const PermissionsMatrix = ({
                 >
                   {t("roles.permissions.matrix.custom.calloutDescription")}
                 </Text>
-                <a
-                  href={CUSTOM_POLICIES_GUIDE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="txt-compact-small-plus text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
-                >
-                  {t("roles.permissions.matrix.custom.calloutAction")}
-                </a>
+                {CUSTOM_POLICIES_GUIDE_URL && (
+                  <a
+                    href={CUSTOM_POLICIES_GUIDE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="txt-compact-small-plus text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
+                  >
+                    {t("roles.permissions.matrix.custom.calloutAction")}
+                  </a>
+                )}
               </div>
             )}
           </PermissionGroup>

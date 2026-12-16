@@ -1612,7 +1612,7 @@
       "title": "Luo hyvitys",
       "sendNotificationHint": "Ilmoita asiakkaalle luodusta hyvityksestä.",
       "systemPayment": "Järjestelmämaksu",
-      "systemPaymentDesc": "Yksi tai useampi maksuistasi on järjestelmämaksu. Huomaa, että Medusa ei käsittele tällaisten maksujen veloituksia ja hyvityksiä.",
+      "systemPaymentDesc": "Yksi tai useampi maksuistasi on järjestelmämaksu. Huomaa, että Admin ei käsittele tällaisten maksujen veloituksia ja hyvityksiä.",
       "error": {
         "amountToLarge": "Ei voi hyvittää enempää kuin tilauksen alkuperäinen summa.",
         "amountNegative": "Hyvityssumman on oltava positiivinen luku.",
@@ -2775,7 +2775,7 @@
       "header": "Muokkaa profiilia",
       "languageHint": "Kieli, jota haluat käyttää hallintapaneelissa. Tämä ei muuta kauppasi kieltä.",
       "languagePlaceholder": "Valitse kieli",
-      "usageInsightsHint": "Jaa käyttötietoja ja auta meitä parantamaan Medusaa. Voit lukea lisää siitä, mitä keräämme ja miten käytämme sitä <0>dokumentaatiossamme</0>."
+      "usageInsightsHint": "Jaa käyttötietoja ja auta meitä parantamaan Admina. Voit lukea lisää siitä, mitä keräämme ja miten käytämme sitä <0>dokumentaatiossamme</0>."
     },
     "toast": {
       "edit": "Profiilin muutokset tallennettu"
@@ -3140,7 +3140,7 @@
       "manageEntities": "Hallinnoi entiteettejä",
       "manageLocales": "Hallinnoi kielialueita"
     },
-    "subtitle": "Hallinnoi Medusan datasi käännöksiä",
+    "subtitle": "Hallinnoi Adminn datasi käännöksiä",
     "list": {
       "metrics": "{{translated}}/{{total}} käännöstä"
     },
@@ -3395,7 +3395,7 @@
       "createPublishableHeader": "Luo julkinen API-avain",
       "createPublishableHint": "Luo uusi julkinen API-avain rajataksesi pyyntöjen laajuuden tiettyihin myyntikanaviin.",
       "createSecretHeader": "Luo salainen API-avain",
-      "createSecretHint": "Luo uusi salainen API-avain käyttääksesi Medusa-API:a tunnistautuneena ylläpitäjänä.",
+      "createSecretHint": "Luo uusi salainen API-avain käyttääksesi Admin-API:a tunnistautuneena ylläpitäjänä.",
       "secretKeyCreatedHeader": "Salainen avain luotu",
       "secretKeyCreatedHint": "Uusi salainen avaimesi on luotu. Kopioi ja säilytä se turvallisesti nyt. Tämä on ainoa kerta, kun se näytetään.",
       "copySecretTokenSuccess": "Salainen avain kopioitiin leikepöydälle.",
@@ -3527,7 +3527,7 @@
   },
   "login": {
     "forgotPassword": "Unohditko salasanan? - <0>Palauta</0>",
-    "title": "Tervetuloa Medusaan",
+    "title": "Tervetuloa Adminan",
     "hint": "Kirjaudu sisään päästäksesi tilialueelle",
     "mfa": {
       "title": "Kaksivaiheinen tunnistautuminen",
@@ -3545,7 +3545,7 @@
     }
   },
   "invite": {
-    "title": "Tervetuloa Medusaan",
+    "title": "Tervetuloa Adminan",
     "hint": "Luo tilisi alla",
     "backToLogin": "Takaisin kirjautumiseen",
     "createAccount": "Luo tili",
@@ -3553,8 +3553,8 @@
     "emailTooltip": "Sähköpostiasi ei voi muuttaa. Jos haluat käyttää toista sähköpostia, uusi kutsu on lähetettävä.",
     "invalidInvite": "Kutsu on virheellinen tai vanhentunut.",
     "successTitle": "Tilisi on rekisteröity",
-    "successHint": "Aloita Medusa Adminin käyttö heti.",
-    "successAction": "Käynnistä Medusa Admin",
+    "successHint": "Aloita Adminin käyttö heti.",
+    "successAction": "Käynnistä Admin",
     "invalidTokenTitle": "Kutsutunnuksesi on virheellinen",
     "invalidTokenHint": "Yritä pyytää uusi kutsulinkki.",
     "passwordMismatch": "Salasanat eivät täsmää",
@@ -3590,7 +3590,7 @@
   },
   "workflowExecutions": {
     "domain": "Työnkulut",
-    "subtitle": "Näytä ja seuraa Medusa-sovelluksesi työnkulkujen suorituksia.",
+    "subtitle": "Näytä ja seuraa Admin-sovelluksesi työnkulkujen suorituksia.",
     "transactionIdLabel": "Transaktion ID",
     "workflowIdLabel": "Työnkulun ID",
     "stateLabel": "Tila",
@@ -3747,7 +3747,7 @@
       "description": "Sinulla ei ole tällä hetkellä ilmoituksia, mutta kun saat niitä, ne näkyvät täällä."
     },
     "accessibility": {
-      "description": "Medusan toimintaan liittyvät ilmoitukset listataan täällä."
+      "description": "Adminn toimintaan liittyvät ilmoitukset listataan täällä."
     }
   },
   "errors": {
@@ -3989,9 +3989,9 @@
   },
   "auth": {
     "login": {
-      "noProviders": "Rekisteröi tunnistautumispalveluntarjoaja Medusa-asetuksissasi voidaksesi kirjautua sisään",
+      "noProviders": "Rekisteröi tunnistautumispalveluntarjoaja Admin-asetuksissasi voidaksesi kirjautua sisään",
       "authenticationFailed": "Tunnistautuminen epäonnistui",
-      "cloud": "Kirjaudu Medusa Cloudilla",
+      "cloud": "Kirjaudu Cloudilla",
       "continueWithProvider": "Jatka palveluntarjoajalla {{provider}}",
       "or": "tai",
       "provisioningFailed": "Emme voineet viimeistellä kirjautumistasi. Ota yhteyttä ylläpitäjään."

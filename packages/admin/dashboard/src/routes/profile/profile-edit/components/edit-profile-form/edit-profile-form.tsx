@@ -172,7 +172,7 @@ export const EditProfileForm = ({ user }: EditProfileProps) => {
                           <a
                             key="hint-link"
                             className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover transition-fg underline"
-                            href="https://docs.medusajs.com/resources/usage#admin-analytics"
+                            href="#"
                             target="_blank"
                             rel="noopener noreferrer"
                           />,

@@ -16,17 +16,17 @@ describe("useDocumentTitle", () => {
     useMatchesMock.mockReset()
   })
 
-  it("returns the default title when no match yields a title", () => {
+  it("uses only the neutral admin icon when no match yields a title", () => {
     useMatchesMock.mockReturnValue([
       { id: "root", pathname: "/", params: {}, data: undefined, handle: {} },
     ])
 
     const { result } = renderHook(() => useDocumentTitle())
 
-    expect(result.current).toBe("Medusa")
+    expect(result.current).toBe("🛍️")
   })
 
-  it("appends the page title from a string breadcrumb", () => {
+  it("does not append route or brand names from a string breadcrumb", () => {
     useMatchesMock.mockReturnValue([
       {
         id: "products",
@@ -39,10 +39,10 @@ describe("useDocumentTitle", () => {
 
     const { result } = renderHook(() => useDocumentTitle())
 
-    expect(result.current).toBe("Products - Medusa")
+    expect(result.current).toBe("🛍️")
   })
 
-  it("uses a route's seo resolver for detail pages", () => {
+  it("does not append entity names from a route's seo resolver", () => {
     useMatchesMock.mockReturnValue([
       {
         id: "products",
@@ -67,10 +67,10 @@ describe("useDocumentTitle", () => {
 
     const { result } = renderHook(() => useDocumentTitle())
 
-    expect(result.current).toBe("Medusa Sweatpants - Medusa")
+    expect(result.current).toBe("🛍️")
   })
 
-  it("uses the most specific (last) match that yields a title", () => {
+  it("does not append the most specific route title", () => {
     useMatchesMock.mockReturnValue([
       {
         id: "products",
@@ -90,10 +90,10 @@ describe("useDocumentTitle", () => {
 
     const { result } = renderHook(() => useDocumentTitle())
 
-    expect(result.current).toBe("Medusa Sweatpants - Medusa")
+    expect(result.current).toBe("🛍️")
   })
 
-  it("skips a detail match without a title and uses the parent breadcrumb", () => {
+  it("keeps the neutral icon when a detail match has no title", () => {
     useMatchesMock.mockReturnValue([
       {
         id: "products",
@@ -116,6 +116,6 @@ describe("useDocumentTitle", () => {
 
     const { result } = renderHook(() => useDocumentTitle())
 
-    expect(result.current).toBe("Products - Medusa")
+    expect(result.current).toBe("🛍️")
   })
 })

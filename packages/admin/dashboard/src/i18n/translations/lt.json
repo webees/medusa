@@ -1670,7 +1670,7 @@
       "title": "Sukurti pinigų grąžinimą",
       "sendNotificationHint": "Praneškite klientui apie sukurtą pinigų grąžinimą.",
       "systemPayment": "Sisteminis mokėjimas",
-      "systemPaymentDesc": "Vienas ar daugiau jūsų mokėjimų yra sisteminiai. Atminkite, kad Medusa netvarko tokių mokėjimų užfiksavimo ir grąžinimo.",
+      "systemPaymentDesc": "Vienas ar daugiau jūsų mokėjimų yra sisteminiai. Atminkite, kad Admin netvarko tokių mokėjimų užfiksavimo ir grąžinimo.",
       "error": {
         "amountToLarge": "Negalima grąžinti daugiau nei užsakymo suma.",
         "amountNegative": "Grąžinimo suma turi būti teigiamas skaičius.",
@@ -2859,7 +2859,7 @@
       "header": "Keisti paskyrą",
       "languageHint": "Kalba, kurią norite naudoti administravimo aplinkoje. Tai nekeičia jūsų parduotuvės kalbos.",
       "languagePlaceholder": "Pasirinkite kalbą",
-      "usageInsightsHint": "Pasidalinkite naudojimo įžvalgomis ir padėkite mums tobulinti Medusa. Daugiau apie tai, ką renkame ir kaip tai naudojame, galite perskaityti mūsų <0>dokumentacijoje</0>."
+      "usageInsightsHint": "Pasidalinkite naudojimo įžvalgomis ir padėkite mums tobulinti Admin. Daugiau apie tai, ką renkame ir kaip tai naudojame, galite perskaityti mūsų <0>dokumentacijoje</0>."
     },
     "toast": {
       "edit": "Paskyros pakeitimai išsaugoti"
@@ -3238,7 +3238,7 @@
       "manageEntities": "Tvarkyti objektus",
       "manageLocales": "Tvarkyti kalbas"
     },
-    "subtitle": "Tvarkyti savo duomenų vertimus Medusa sistemoje",
+    "subtitle": "Tvarkyti savo duomenų vertimus Admin sistemoje",
     "list": {
       "metrics": "{{translated}} iš {{total}} vertimų"
     },
@@ -3504,7 +3504,7 @@
       "createPublishableHeader": "Sukurti viešą API raktą",
       "createPublishableHint": "Sukurkite viešą API raktą, kad apriboti užklausų apimtį iki konkrečių pardavimo kanalų.",
       "createSecretHeader": "Sukurti slaptą API raktą",
-      "createSecretHint": "Sukurkite slaptą API raktą, kad pasiekti Medusa API kaip autentifikuotas administratorius.",
+      "createSecretHint": "Sukurkite slaptą API raktą, kad pasiekti API kaip autentifikuotas administratorius.",
       "secretKeyCreatedHeader": "Slaptas raktas sukurtas",
       "secretKeyCreatedHint": "Jūsų slaptas raktas sugeneruotas. Nusikopijuokite jį dabar ir saugiai išsisaugokite. Tai vienintelis kartas, kai jis bus rodomas.",
       "copySecretTokenSuccess": "Slaptas raktas nukopijuotas į atmintį.",
@@ -3642,7 +3642,7 @@
   },
   "login": {
     "forgotPassword": "Pamiršote slaptažodį? - <0>Atstatyti</0>",
-    "title": "Sveiki atvykę į Medusa",
+    "title": "Sveiki atvykę į Admin",
     "hint": "Prisijunkite, kad pasiektumėte paskyrą",
     "mfa": {
       "title": "Dviejų veiksnių autentifikacija",
@@ -3660,7 +3660,7 @@
     }
   },
   "invite": {
-    "title": "Sveiki atvykę į Medusa",
+    "title": "Sveiki atvykę į Admin",
     "hint": "Sukurkite savo paskyrą žemiau",
     "backToLogin": "Atgal į prisijungimą",
     "createAccount": "Sukurti paskyrą",
@@ -3668,8 +3668,8 @@
     "emailTooltip": "Jūsų el. pašto adresas negali būti pakeistas. Jei norite naudoti kitą el. pašto adresą, turite gauti naują kvietimą.",
     "invalidInvite": "Kvietimas neteisingas arba pasibaigęs.",
     "successTitle": "Jūsų paskyra sukurta",
-    "successHint": "Pradėkite naudotis Medusa administravimo aplinka nedelsiant.",
-    "successAction": "Paleisti Medusa administravimo aplinką",
+    "successHint": "Pradėkite naudotis Admin administravimo aplinka nedelsiant.",
+    "successAction": "Paleisti Admin administravimo aplinką",
     "invalidTokenTitle": "Jūsų kvietimo prieigos raktas neteisingas",
     "invalidTokenHint": "Pabandykite paprašyti naujos kvietimo nuorodos.",
     "passwordMismatch": "Slptažodžiai nesutampa",
@@ -3705,7 +3705,7 @@
   },
   "workflowExecutions": {
     "domain": "Darbo eigos",
-    "subtitle": "Peržiūrėkite ir sekite darbo eigų vykdymą savo Medusa programoje.",
+    "subtitle": "Peržiūrėkite ir sekite darbo eigų vykdymą savo Admin programoje.",
     "transactionIdLabel": "Transakcijos ID",
     "workflowIdLabel": "Darbo eigos ID",
     "stateLabel": "Būsena",
@@ -3864,7 +3864,7 @@
       "description": "Šiuo metu neturite jokių pranešimų, bet kai tik gausite, jie bus čia."
     },
     "accessibility": {
-      "description": "Čia bus pateikti pranešimai apie Medusa veiklą"
+      "description": "Čia bus pateikti pranešimai apie Admin veiklą"
     }
   },
   "errors": {
@@ -4120,9 +4120,9 @@
   },
   "auth": {
     "login": {
-      "noProviders": "Medusa konfigūracijoje užregistruokite autentifikavimo teikėją, kad galėtumėte prisijungti",
+      "noProviders": "Admin konfigūracijoje užregistruokite autentifikavimo teikėją, kad galėtumėte prisijungti",
       "authenticationFailed": "Autentifikacija nepavyko",
-      "cloud": "Prisijungti su Medusa Cloud",
+      "cloud": "Prisijungti su Cloud",
       "continueWithProvider": "Tęsti su {{provider}}",
       "or": "arba",
       "provisioningFailed": "Nepavyko užbaigti jūsų prisijungimo. Susisiekite su administratoriumi."

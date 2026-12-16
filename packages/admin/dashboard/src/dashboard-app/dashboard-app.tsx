@@ -21,6 +21,7 @@ import { INavItem } from "../components/layout/nav-item"
 import type { Permission } from "../lib/permissions"
 import { Providers } from "../providers"
 import coreTranslations from "../i18n/translations"
+import { whitelabelI18nResources } from "../i18n/whitelabel"
 import { getRouteMap } from "./routes/get-route.map"
 import { createRouteMap, getRouteExtensions } from "./routes/utils"
 import { wrapRouteLoaders } from "./routes/wrap-route-loaders"
@@ -430,7 +431,9 @@ export class DashboardApp {
   }
 
   private populateI18n(plugins: DashboardPlugin[]): I18nExtension {
-    let resources: I18nExtension = { ...coreTranslations }
+    let resources: I18nExtension = whitelabelI18nResources({
+      ...coreTranslations,
+    })
 
     for (const plugin of plugins) {
       resources = deepMerge(resources, plugin.i18nModule?.resources)

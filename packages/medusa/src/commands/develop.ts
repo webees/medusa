@@ -380,10 +380,7 @@ export default async function ({ types, directory, lint, fix }) {
     const hasPrompted = configStore.getConfig("star.prompted") ?? false
     if (!hasPrompted) {
       const defaultMessage =
-        `✨ Thanks for using Medusa. ✨${EOL}${EOL}` +
-        `If you liked it, please consider starring us on GitHub${EOL}` +
-        `https://medusajs.com/star${EOL}` +
-        `${EOL}` +
+        `✨ Thanks for using our platform. ✨${EOL}${EOL}` +
         `Note: you will not see this message again.`
 
       const { default: boxen } = await import("boxen")

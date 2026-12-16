@@ -9,7 +9,6 @@ import { decodeToken } from "react-jwt"
 import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import * as z from "zod"
 import { Form } from "../../components/common/form"
-import AvatarBox from "../../components/common/logo-box/avatar-box"
 import {
   useLogout,
   useSignInWithEmailPass,
@@ -66,7 +65,6 @@ export const Invite = () => {
   return (
     <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center p-4">
       <div className="flex w-full max-w-[360px] flex-col items-center">
-        <AvatarBox checked={success} />
         <div className="max-h-[557px] w-full will-change-contents">
           {user ? (
             <SignedInView email={user.email} />

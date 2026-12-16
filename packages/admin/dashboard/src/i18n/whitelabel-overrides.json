@@ -1,0 +1,44 @@
+{
+  "en": {
+    "orders.refund.systemPaymentDesc": "One or more of your payments is a system payment. Be aware that captures and refunds are not handled for such payments.",
+    "profile.edit.usageInsightsHint": "Share usage insights and help us improve the platform. You can read more about what we collect and how we use it in our <0>documentation</0>.",
+    "translations.subtitle": "Manage translations of your data",
+    "apiKeyManagement.create.createSecretHint": "Create a new secret API key to access the API as an authenticated admin user.",
+    "login.title": "Welcome",
+    "invite.title": "Welcome",
+    "invite.successHint": "Get started right away.",
+    "invite.successAction": "Open admin",
+    "workflowExecutions.subtitle": "View and keep track of workflow executions.",
+    "notifications.accessibility.description": "Notifications will be listed here.",
+    "auth.login.noProviders": "Register an auth provider in your configuration to be able to log in",
+    "auth.login.cloud": "Continue to cloud sign-in"
+  },
+  "zhCN": {
+    "orders.refund.systemPaymentDesc": "您的一个或多个支付是系统支付。请注意，系统不会处理此类支付的收取和退款。",
+    "profile.edit.usageInsightsHint": "分享使用见解并帮助我们改进产品。您可以在我们的 <0>文档</0> 中了解更多关于我们收集和使用数据的信息。",
+    "translations.subtitle": "管理数据翻译",
+    "apiKeyManagement.create.createSecretHint": "创建新的秘密 API 密钥，以认证管理员身份访问 API。",
+    "login.title": "欢迎",
+    "invite.title": "欢迎",
+    "invite.successHint": "立即开始使用。",
+    "invite.successAction": "进入管理后台",
+    "workflowExecutions.subtitle": "查看和跟踪工作流执行情况。",
+    "notifications.accessibility.description": "通知将在此处列出。",
+    "auth.login.noProviders": "请在配置中注册身份验证提供商以便登录",
+    "auth.login.cloud": "使用云端登录"
+  },
+  "zhTW": {
+    "orders.refund.systemPaymentDesc": "您的一個或多個支付是系統支付。請注意，系統不會處理此類支付的收取和退款。",
+    "profile.edit.usageInsightsHint": "分享使用見解並幫助我們改進產品。您可以在我們的 <0>文件</0> 中了解更多關於我們收集和使用資料的資訊。",
+    "translations.subtitle": "管理資料翻譯",
+    "apiKeyManagement.create.createSecretHint": "建立新的秘密 API 金鑰，以認證管理員身分存取 API。",
+    "login.title": "歡迎",
+    "invite.title": "歡迎",
+    "invite.successHint": "立即開始使用。",
+    "invite.successAction": "進入管理後台",
+    "workflowExecutions.subtitle": "檢視並追蹤工作流程執行情況。",
+    "notifications.accessibility.description": "通知將在此處列出。",
+    "auth.login.noProviders": "請在設定中註冊身分驗證提供者以便登入",
+    "auth.login.cloud": "使用雲端登入"
+  }
+}
